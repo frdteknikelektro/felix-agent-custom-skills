@@ -13,8 +13,10 @@ describe("deploy-jala web recipe", () => {
     expect(raw).not.toContain("git checkout feature/compile-to-test");
     expect(raw).not.toContain("git checkout master");
     expect(raw).not.toContain("/usr/bin/php7.3 composer");
-    expect(raw).toContain("/usr/bin/php7.3 /home/ubuntu/bin/composer install");
-    expect(raw).toContain("/usr/bin/php7.3 /home/ubuntu/bin/composer install --no-dev");
+    expect(raw).toContain('COMPOSER_BIN="$(command -v composer');
+    expect(raw).toContain('/usr/bin/php7.3 "$COMPOSER_BIN" install');
+    expect(raw).toContain('/usr/bin/php7.3 "$COMPOSER_BIN" install --no-dev');
+    expect(raw).not.toContain("/usr/bin/php7.3 /home/ubuntu/bin/composer install");
   });
 
   it("verifies the deployed application before reporting success", async () => {
