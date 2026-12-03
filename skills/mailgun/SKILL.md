@@ -55,7 +55,7 @@ Use `send` for a message submission even though the API uses `POST`. Use `write`
 
 ## Workflow
 
-1. **Authorize.** Read the server-computed `permissions_per_skill` row for `mailgun`; treat `have=[...]` as authoritative. Map the request to the narrowest permission above. If it is under `need=[...]`, emit exactly one `PERMISSION_REQUIRED` block using the runtime’s output contract and stop.
+1. **Authorize.** Call the runtime check-and-request helper in `PERMISSIONS.md` with `skill: "mailgun"` and the Skill-local permissions required for this operation. Continue only on `authorized`; on `pending`, send the Permission pause notice and end the turn. A helper error keeps the operation blocked.
    Completion: the required permission is authorized, or the complete permission request is emitted.
 2. **Resolve the target.** Determine the exact operation, domain, region, recipients, sender, and content from the request and environment. Require a confirmed domain for sending and domain-scoped work; ask one focused question when a missing value changes the safe target.
    Completion: one concrete target and region are resolved.

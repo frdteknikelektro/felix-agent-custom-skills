@@ -28,7 +28,7 @@ env:
 
 Operate Jala's AWS account through the AWS CLI. This skill extends the base `aws` skill. Every operation, permission policy, destructive-operation gate, CLI availability check, and use-case reference is identical. This skill only overrides the credential contract.
 
-**Execution:** Resolve permissions first (emit PERMISSION_REQUIRED if missing). Map `AWS_JALA_*` to the native `AWS_*` variables and verify with `aws sts get-caller-identity` before any command. Then follow the base `aws` skill's execution steps.
+**Execution:** Call the runtime check-and-request helper in `PERMISSIONS.md` with `skill: "aws-jala"` and the Skill-local permissions required for this operation. Continue only on `authorized`; on `pending`, send the Permission pause notice and end the turn. A helper error keeps the operation blocked. Map `AWS_JALA_*` to the native `AWS_*` variables and verify with `aws sts get-caller-identity` before any command. Then follow the base `aws` skill's execution steps.
 
 Do not duplicate operation documentation. This file documents only what is different.
 
