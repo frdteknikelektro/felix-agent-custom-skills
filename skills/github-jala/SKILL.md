@@ -19,7 +19,7 @@ env:
 
 Operate Jala's GitHub account (user `jalaproduct`, org `Atnic`) through the `gh` CLI. This skill extends the base `github` skill. Every operation, permission policy, destructive-operation gate, CLI availability check, and command reference is identical. This skill only overrides the credential contract and the default organization context.
 
-**Execution:** Resolve permissions first (emit PERMISSION_REQUIRED if missing). Export `GITHUB_TOKEN="$GITHUB_JALA_TOKEN"` and verify with `gh auth status` before any command. Then follow the base `github` skill's execution steps.
+**Execution:** Call the runtime check-and-request helper in `PERMISSIONS.md` with `skill: "github-jala"` and the Skill-local permissions required for this operation. Continue only on `authorized`; on `pending`, send the Permission pause notice and end the turn. A helper error keeps the operation blocked. Export `GITHUB_TOKEN="$GITHUB_JALA_TOKEN"` and verify with `gh auth status` before any command. Then follow the base `github` skill's execution steps.
 
 **Default org**: All Jala repositories live under the `Atnic` GitHub organization. When no specific owner is provided, default to `Atnic`. For repo-scoped operations, use `--repo Atnic/<repo-name>`. To list all Jala repos, use `gh repo list Atnic`.
 

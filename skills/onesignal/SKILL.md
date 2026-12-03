@@ -63,7 +63,7 @@ Use `send` for message submission even though the API uses `POST`. Every send an
 
 ## Workflow
 
-1. **Authorize.** Read the server-computed `permissions_per_skill` row for `onesignal`; treat `have=[...]` as authoritative. Map the request to the narrowest permission above. If it is under `need=[...]`, emit exactly one `PERMISSION_REQUIRED` block using the runtime’s output contract and stop.
+1. **Authorize.** Call the runtime check-and-request helper in `PERMISSIONS.md` with `skill: "onesignal"` and the Skill-local permissions required for this operation. Continue only on `authorized`; on `pending`, send the Permission pause notice and end the turn. A helper error keeps the operation blocked.
    Completion: the required permission is authorized, or the complete permission request is emitted.
 2. **Resolve the app and target.** Resolve the exact `ONESIGNAL_APP_ID`, channel, user alias, subscription ID, segment/filter, message ID, or organization scope. The App ID is public but still must be exact; never infer it from a workspace name, an organization name, or a credential.
    Completion: one concrete app boundary, operation, and target scope are resolved.
