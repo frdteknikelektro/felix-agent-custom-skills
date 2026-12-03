@@ -49,7 +49,7 @@ Use the base skill’s local `read`, `send`, and `write` permissions. The runtim
 
 ## Workflow
 
-1. **Authorize.** Resolve the operation against this skill’s local permission using the runtime’s server-computed `permissions_per_skill` row. If it is under `need=[...]`, emit one `PERMISSION_REQUIRED` block with skill `mailjet-jala` and stop.
+1. **Authorize.** Call the runtime check-and-request helper in `PERMISSIONS.md` with `skill: "mailjet-jala"` and the Skill-local permissions required for this operation. Continue only on `authorized`; on `pending`, send the Permission pause notice and end the turn. A helper error keeps the operation blocked.
    Completion: the operation permission is authorized, or the complete permission request is emitted.
 2. **Map credentials.** Before any Mailjet API call, map only the Jala variables:
 

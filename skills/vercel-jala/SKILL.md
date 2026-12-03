@@ -19,7 +19,7 @@ env:
 
 Operate Jala's separate Vercel account through the `vercel` CLI. This skill extends the base `vercel` skill. Every operation, permission policy, destructive-operation gate, CLI availability check, and command reference is identical. This skill only overrides the credential contract and team/scope defaults.
 
-**Execution:** Resolve permissions first (emit PERMISSION_REQUIRED if missing). Export `VERCEL_TOKEN="$VERCEL_JALA_TOKEN"` and verify with `vercel whoami` before any command. Then follow the base `vercel` skill's execution steps.
+**Execution:** Call the runtime check-and-request helper in `PERMISSIONS.md` with `skill: "vercel-jala"` and the Skill-local permissions required for this operation. Continue only on `authorized`; on `pending`, send the Permission pause notice and end the turn. A helper error keeps the operation blocked. Export `VERCEL_TOKEN="$VERCEL_JALA_TOKEN"` and verify with `vercel whoami` before any command. Then follow the base `vercel` skill's execution steps.
 
 Do not duplicate operation documentation. This file documents only what is different.
 

@@ -61,7 +61,7 @@ Use `send` for outbound conversation messages even though Crisp uses `POST`. Eve
 
 ## Workflow
 
-1. **Authorize.** Read the server-computed `permissions_per_skill` row for `crisp`; treat `have=[...]` as authoritative. Map the request to the narrowest permission above. If it is under `need=[...]`, emit exactly one `PERMISSION_REQUIRED` block using the runtime’s output contract and stop.
+1. **Authorize.** Call the runtime check-and-request helper in `PERMISSIONS.md` with `skill: "crisp"` and the Skill-local permissions required for this operation. Continue only on `authorized`; on `pending`, send the Permission pause notice and end the turn. A helper error keeps the operation blocked.
    Completion: the required permission is authorized, or the complete permission request is emitted.
 2. **Resolve the workspace and target.** Confirm `CRISP_WEBSITE_ID` and the exact conversation, session, message, person, inbox, operator, campaign, or analytics scope.
    Completion: one concrete workspace boundary, operation, and target scope are resolved.

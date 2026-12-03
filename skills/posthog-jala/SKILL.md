@@ -22,7 +22,7 @@ env:
 
 Operate Jala's PostHog analytics through the REST API. This skill extends the base `posthog` skill. Every operation, permission policy, destructive-operation gate, and API pattern is identical. This skill only overrides the credential contract, the Jala organization/project context, and qualified match rules.
 
-**Execution:** Resolve permissions first (emit PERMISSION_REQUIRED if missing). Map `POSTHOG_JALA_PERSONAL_KEY` → `POSTHOG_PERSONAL_KEY` and verify with `GET /api/users/@me/` before any API call. Then follow the base `posthog` skill's execution steps.
+**Execution:** Call the runtime check-and-request helper in `PERMISSIONS.md` with `skill: "posthog-jala"` and the Skill-local permissions required for this operation. Continue only on `authorized`; on `pending`, send the Permission pause notice and end the turn. A helper error keeps the operation blocked. Map `POSTHOG_JALA_PERSONAL_KEY` → `POSTHOG_PERSONAL_KEY` and verify with `GET /api/users/@me/` before any API call. Then follow the base `posthog` skill's execution steps.
 
 **Jala organizations**:
 - **Jala** — org ID `10590`

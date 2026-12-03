@@ -40,7 +40,7 @@ Request the bare permission shown below; the runtime stores grants under this sk
 
 ## Execution
 
-1. **Resolve permissions.** Before anything else, check that the required permission is granted. If missing, emit PERMISSION_REQUIRED.
+1. **Resolve permissions.** Call the runtime check-and-request helper in `PERMISSIONS.md` with `skill: "deploy-jala"` and the Skill-local permissions required for this operation. Continue only on `authorized`; on `pending`, send the Permission pause notice and end the turn. A helper error keeps the operation blocked.
 2. **Identify product and environment.** From the user's request, determine which product (jala-web, jala-web-next, jala-point, jala-odoo-custom-addons) and which environment (staging, production). Both must be known before proceeding — if either is unclear, ask and wait for the answer.
 3. **Load the use case.** Read the matching use case file. It holds the exact steps, branch rules, and commands.
 4. **Confirm before deploy.** Show the user the commands that will run and the target environment. Proceed only after explicit confirmation.

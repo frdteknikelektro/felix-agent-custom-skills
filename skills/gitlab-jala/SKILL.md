@@ -19,7 +19,7 @@ env:
 
 Operate Jala's GitLab account (group: `atnic`) through the `glab` CLI. This skill extends the base `gitlab` skill. Every operation, permission policy, destructive-operation gate, CLI availability check, and command reference is identical. This skill only overrides the credential contract and the default group context.
 
-**Execution:** Resolve permissions first (emit PERMISSION_REQUIRED if missing). Export `GITLAB_TOKEN="$GITLAB_JALA_TOKEN"` and verify with `glab auth status` before any command. Then follow the base `gitlab` skill's execution steps.
+**Execution:** Call the runtime check-and-request helper in `PERMISSIONS.md` with `skill: "gitlab-jala"` and the Skill-local permissions required for this operation. Continue only on `authorized`; on `pending`, send the Permission pause notice and end the turn. A helper error keeps the operation blocked. Export `GITLAB_TOKEN="$GITLAB_JALA_TOKEN"` and verify with `glab auth status` before any command. Then follow the base `gitlab` skill's execution steps.
 
 **Default group**: All Jala repositories live under the `atnic` GitLab group. When no specific namespace is provided, default to `atnic`. For repo-scoped operations, use `--repo atnic/<project-name>`. To list all Jala repos, use `glab repo list --group atnic`.
 

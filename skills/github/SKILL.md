@@ -57,7 +57,7 @@ Destructive operations are allowed only when the user explicitly asks for the sp
 
 ## Execution
 
-0. **Resolve permissions FIRST.** Before doing anything else — before checking CLI availability, before running any command — determine whether the user has permission for the requested work. If permission is missing, emit PERMISSION_REQUIRED. Never skip this step. Never run operational checks (CLI, token, env) before the permission gate.
+0. **Resolve permissions FIRST.** Call the runtime check-and-request helper in `PERMISSIONS.md` with `skill: "github"` and the Skill-local permissions required for this operation. Continue only on `authorized`; on `pending`, send the Permission pause notice and end the turn. A helper error keeps the operation blocked. Settle this gate before checking CLI availability, credentials, connectivity, or running any operational command.
 1. Classify the requested work as read or write using the permission policy above.
 2. Export `GITHUB_TOKEN`, and verify with `gh auth status` without exposing the token value. Determine the target repo with `gh repo view` or `gh repo list` if needed.
 3. Run direct `gh` CLI commands. If the `gh` binary is not found (exit code 127, "command not found"), tell the user to install it with `install-tool` and stop — do not retry. Use `--repo owner/repo` explicitly when the current working directory is not a git clone of the target. Completion: the command has exited and produced output or an error.
