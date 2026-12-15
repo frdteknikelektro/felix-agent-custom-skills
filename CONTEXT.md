@@ -55,3 +55,11 @@ _Avoid_: Shared branch, protected branch
 **Module Branch**:
 The `16.0-modules-<module_name>` branch where Jala Odoo custom addon module changes must be made.
 _Avoid_: Feature branch, addon branch
+
+**Security Engineer Skill**:
+A Base Skill that owns a defensive security assessment workflow and its evidence standard, delegating operations to whichever skills or tools are available at runtime rather than to a fixed integration list.
+_Avoid_: Security scanner skill, pentest skill, offensive security skill
+
+**Evidence-Backed Finding**:
+A security finding whose claim is bound to reproducible evidence, recorded with its severity, impact, remediation, and verification status. A claim without reproducible evidence is not a finding.
+_Avoid_: Observation, alert, guess
