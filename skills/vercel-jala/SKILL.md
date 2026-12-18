@@ -19,7 +19,7 @@ env:
 
 Operate Jala's separate Vercel account through the `vercel` CLI. This skill extends the base `vercel` skill. Every operation, permission policy, destructive-operation gate, CLI availability check, and command reference is identical. This skill only overrides the credential contract and team/scope defaults.
 
-**Execution:** Call the runtime check-and-request helper in `PERMISSIONS.md` with `skill: "vercel-jala"` and the Skill-local permissions required for this operation. Continue only on `authorized`; on `pending`, send the Permission pause notice and end the turn. A helper error keeps the operation blocked. Export `VERCEL_TOKEN="$VERCEL_JALA_TOKEN"` and verify with `vercel whoami` before any command. Then follow the base `vercel` skill's execution steps.
+**Execution:** Call the runtime check-and-request helper in `PERMISSIONS.md` with `skill: "vercel-jala"` and the Skill-local permissions required for this operation. Continue only on `authorized`; on `pending`, send the Permission pause notice and end the turn. A helper error keeps the operation blocked. Export `VERCEL_TOKEN="$VERCEL_JALA_TOKEN"` and verify with `vercel whoami --scope jala` before any command. Then follow the base `vercel` skill's execution steps.
 
 Do not duplicate operation documentation. This file documents only what is different.
 
@@ -34,10 +34,10 @@ Activate when the user asks to operate specifically on Jala's Vercel account. Tr
 
 ## Use cases
 
-- **Deploy Jala project**: user asks "deploy jala-web to vercel" → `export VERCEL_TOKEN="$VERCEL_JALA_TOKEN" && vercel deploy --prod`
-- **List Jala env vars**: user asks "what env vars does Jala production have" → `vercel env ls production`
-- **Add Jala domain**: user asks "add jala.myapp.com" → `vercel domains add <domain>`
-- **Rollback Jala deploy**: user asks "rollback jala production" → `vercel rollback --prod`
+- **Deploy Jala project**: user asks "deploy jala-web to vercel" → `export VERCEL_TOKEN="$VERCEL_JALA_TOKEN" && vercel deploy --prod --scope jala`
+- **List Jala env vars**: user asks "what env vars does Jala production have" → `vercel env ls production --scope jala`
+- **Add Jala domain**: user asks "add jala.myapp.com" → `vercel domains add <domain> --scope jala`
+- **Rollback Jala deploy**: user asks "rollback jala production" → `vercel rollback --prod --scope jala`
 
 ## Permissions
 
@@ -67,15 +67,16 @@ Verify:
 ```bash
 test -n "$VERCEL_JALA_TOKEN" &&
 export VERCEL_TOKEN="$VERCEL_JALA_TOKEN" &&
-vercel whoami
+export VERCEL_SCOPE="--scope jala" &&
+vercel whoami --scope jala
 ```
 
 Note: the `vercel` CLI reads `VERCEL_TOKEN`. The Jala value is mapped in: `VERCEL_TOKEN="$VERCEL_JALA_TOKEN"`. Never print the token value.
 
-If the Jala account has a default team, scope commands:
+The Jala account's default team is JALA Tech (slug `jala`). The bare `vercel whoami` with the Jala token fails on the token's server-side default scope (`jala-pes-projects`), so always scope Jala commands:
 
 ```bash
-export VERCEL_SCOPE="--scope <jala-team-slug>"
+export VERCEL_SCOPE="--scope jala"
 ```
 
 ## CLI Not Found
@@ -86,7 +87,7 @@ If a `vercel` command fails because the binary is missing, report it as a runtim
 
 Read [../vercel/SKILL.md](../vercel/SKILL.md) for any operation not documented here.
 
-Every command must be preceded by using `VERCEL_TOKEN="$VERCEL_JALA_TOKEN"`.
+Every command must be preceded by using `VERCEL_TOKEN="$VERCEL_JALA_TOKEN"` and `--scope jala` (or `$VERCEL_SCOPE`).
 
 ## Quick Examples
 
@@ -94,15 +95,16 @@ Every example maps `VERCEL_JALA_TOKEN` to `VERCEL_TOKEN`:
 
 ```bash
 export VERCEL_TOKEN="$VERCEL_JALA_TOKEN"
-vercel whoami
+export VERCEL_SCOPE="--scope jala"
+vercel whoami --scope jala
 ```
 
-- `vercel deploy --prod` — deploy to production
-- `vercel env ls production` — list production env vars
-- `vercel env add DATABASE_URL production` — add an env var
-- `vercel inspect <url>` — inspect a deployment
-- `vercel domains add <domain>` — add a custom domain
-- `vercel rollback --prod` — rollback production
+- `vercel deploy --prod --scope jala` — deploy to production
+- `vercel env ls production --scope jala` — list production env vars
+- `vercel env add DATABASE_URL production --scope jala` — add an env var
+- `vercel inspect <url> --scope jala` — inspect a deployment
+- `vercel domains add <domain> --scope jala` — add a custom domain
+- `vercel rollback --prod --scope jala` — rollback production
 
 ## Output
 
