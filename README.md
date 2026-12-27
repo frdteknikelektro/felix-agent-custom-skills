@@ -18,7 +18,7 @@ npm test
 
 > 💡 Skills are loaded by Felix on boot. You can also create or remove skills via the Felix WebUI (`POST /api/skills` / `DELETE /api/skills/:id`).
 
-> 🔗 Overlay skills such as `aws-jala`, `crisp-jala`, `github-jala`, `gitlab-jala`, `mailjet-jala`, `onesignal-jala`, `posthog-jala`, and `vercel-jala` depend on their matching base skill. Deploy both directories into the same `workspace/catalog/skills/` folder.
+> 🔗 Install each overlay alongside its base skill in `workspace/catalog/skills/`. The tables below identify the required base skills.
 
 ## 🧩 Skills
 
@@ -27,37 +27,42 @@ npm test
 | Skill | Description |
 |---|---|
 | ☁️ `aws` | AWS account administration via `aws` CLI — EC2, IAM, Lambda, billing, Cost Explorer. Reference-backed use-case runbooks |
+| ✅ `clickup` | Manage ClickUp workspaces, tasks, documents and collaboration |
+| 💬 `crisp` | Crisp customer messaging via REST API — conversations, messages, people profiles, visitors, operators, inboxes, campaigns, and analytics |
 | 🐙 `github` | Full GitHub management via `gh` CLI — repos, issues, PRs, releases, workflows, secrets, gists, search |
 | 🦊 `gitlab` | Full GitLab management via `glab` CLI — repos, issues, MRs, releases, pipelines, variables, snippets |
-| 📊 `posthog` | PostHog analytics via REST API — events, feature flags, dashboards, HogQL, cohorts, experiments |
 | ✉️ `mailgun` | Mailgun email delivery via REST API — sending, domains, suppressions, routes, webhooks, templates, logs, and metrics |
 | ✉️ `mailjet` | Mailjet transactional email via REST API — sending, contacts, lists, senders, templates, event callbacks, message history, and statistics |
 | 🔔 `onesignal` | OneSignal messaging via REST API — push, email, SMS, users, aliases, tags, subscriptions, messages, and app inventory |
-| 💬 `crisp` | Crisp customer messaging via REST API — conversations, messages, people profiles, visitors, operators, inboxes, campaigns, and analytics |
+| 📊 `posthog` | PostHog analytics via REST API — events, feature flags, dashboards, HogQL, cohorts, experiments |
 | ⚡ `vercel` | Vercel platform management via `vercel` CLI — deploy, domains, env vars, logs, rollback, SSL |
 
-### 🏢 Organization-Specific Skills
+### 🏢 JALA Overlays
 
 | Skill | Extends | Description |
 |---|---|---|
 | ☁️ `aws-jala` | `aws` | Jala AWS account — same operations with `AWS_JALA_*` credentials |
-| 🐙 `github-jala` | `github` | Jala GithHub account (Atnic org) — same operations with `GITHUB_JALA_TOKEN` |
+| ✅ `clickup-jala` | `clickup` | Manage tasks and documents in the JALA workspace |
+| 💬 `crisp-jala` | `crisp` | Jala Crisp workspace — same operations with `CRISP_JALA_*` credentials |
+| 🐙 `github-jala` | `github` | JALA GitHub account (Atnic org) — same operations with `GITHUB_JALA_TOKEN` |
 | 🦊 `gitlab-jala` | `gitlab` | Jala GitLab account (atnic group) — same operations with `GITLAB_JALA_TOKEN` |
 | ✉️ `mailgun-jala` | `mailgun` | Jala Mailgun account — same operations with `MAILGUN_JALA_*` credentials |
 | ✉️ `mailjet-jala` | `mailjet` | Jala Mailjet account — same operations with `MAILJET_JALA_*` credentials |
 | 🔔 `onesignal-jala` | `onesignal` | Jala OneSignal account — same operations with `ONESIGNAL_JALA_*` credentials |
-| 💬 `crisp-jala` | `crisp` | Jala Crisp workspace — same operations with `CRISP_JALA_*` credentials |
 | 📊 `posthog-jala` | `posthog` | Jala PostHog orgs (10590, 28053) — same operations with `POSTHOG_JALA_PERSONAL_KEY` |
+| 🛠️ `software-development-jala` | `software-development` | Route repository work through project profiles. Install the external base skill separately. |
 | ⚡ `vercel-jala` | `vercel` | Jala Vercel account — same operations with `VERCEL_JALA_TOKEN` |
-| 🛠️ `software-development-jala` | `software-development` | Jala software-development overlay — routes repo work through project workflow profiles |
 
-### ⚙️ Standalone Jala Skills
+### ⚙️ Standalone JALA Skills
+
+These skills have their own workflows and do not extend a base skill.
 
 | Skill | Description |
 |---|---|
+| 🗒️ `daily-standup-meeting-jala` | Create and maintain minutes in `GPT_LIVE_NOTES.md` during the live Jala weekday standup |
+| 🚀 `deploy-jala` | Deploy JALA products to staging or production using product-specific runbooks |
 | 📋 `odoo-jala` | Odoo 16.0 ERP for Jala via XML-RPC — search, create, update records, download reports, inspect models |
 | 🚢 `shorebird-jala` | Shorebird Flutter code-push patch management — inspect releases, move tracks, rollback investigation |
-| 🗒️ `daily-standup-meeting-jala` | Create and maintain minutes in `GPT_LIVE_NOTES.md` during the live Jala weekday standup |
 
 ### 🎭 Persona Skills
 
