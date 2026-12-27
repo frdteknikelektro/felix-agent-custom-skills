@@ -14,7 +14,7 @@ Required:
 - Environment: `staging` or `production`.
 
 Derived:
-- Branch: staging uses `develop`; production uses `release/*` or `master`.
+- Branch: staging uses `develop`; production uses `main`.
 - pm2 process name: `jala-points`.
 
 ## Prerequisites

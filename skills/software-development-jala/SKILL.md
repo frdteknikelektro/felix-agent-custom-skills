@@ -42,7 +42,7 @@ To add a new project, create `references/projects/<project-name>.md` following t
 
 - `repo.write` — cloning projects, creating local work artifacts, editing code, changing dependencies, resolving conflicts, staging, committing, pushing, or opening PRs.
 
-Read-only asking is open: explain, plan, review, inspect, list candidate projects, and draft chat-only recommendations without permission. Emit `PERMISSION_REQUIRED` for `repo.write` before any mutation.
+Read-only asking is open: explain, plan, review, inspect, list candidate projects, and draft chat-only recommendations without permission. Before any mutation, use the runtime check-and-request helper in `PERMISSIONS.md` with `skill: "software-development-jala"` and `permissions: ["repo.write"]`. Continue on `authorized`; on `pending`, send the Permission pause notice and end the turn.
 
 No new local repository-read permission is introduced here. Purely local read-only inspection remains open; actual GitHub or GitLab reads must use the matching Jala platform skill and its existing `github.read` or `gitlab.read` permission. If the selected Jala platform skill or credential is unavailable, fail closed rather than falling back to the generic platform skill.
 

@@ -63,7 +63,7 @@ If an operation is ambiguous, treat it as `posthog.write` unless the user is onl
 
 ## Execution
 
-0. **Resolve permissions FIRST.** Before doing anything else — before running any API call — determine whether the user has permission for the requested work. If permission is missing, emit PERMISSION_REQUIRED. Never skip this step.
+0. **Resolve permissions FIRST.** Call the runtime check-and-request helper in `PERMISSIONS.md` with `skill: "posthog"` and the Skill-local permissions required for this operation. Continue only on `authorized`; on `pending`, send the Permission pause notice and end the turn. A helper error keeps the operation blocked. Settle this gate before checking CLI availability, credentials, connectivity, or running any operational command.
 1. Classify the requested work as read or write using the permission policy above.
 2. Export `POSTHOG_PERSONAL_KEY`, and verify with `GET /api/users/@me/`. If the key is invalid, report it and stop.
 3. Discover the project context. Most endpoints require a `project_id` in the URL. Never guess a project ID. List projects with `GET /api/projects/` and let the user confirm. Optionally scope by organization first with `GET /api/organizations/`. Completion: a valid `project_id` is confirmed and cached for the session.
