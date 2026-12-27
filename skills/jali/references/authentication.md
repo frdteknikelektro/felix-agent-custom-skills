@@ -33,7 +33,7 @@ secret-free active pointer in this thread's `.jali/auth-state.json`. Read those
 bytes only inside the helper, never using cat, previews, prompts or manual curl.
 No global credential JSON is used. Local status is not a live expiry probe.
 
-On Felix 0.7, the staged session file ID differs from the original Files API
+In runtime version 0.7, the staged session file ID differs from the original Files API
 upload ID. The helper resolves the current event's attachment through the
 session's `attachments/api-files.json` index and returns `source_file_id` when
 the index records it. Preserve that field, together with the session `file_id`,
@@ -42,7 +42,7 @@ label or the request text. The helper also reads retained legacy API uploads.
 It uses the session copy even if the original Files API upload was deleted or
 expired; that upload's retention does not set the JALA credential's lifetime.
 
-A Felix 0.7 API turn may end `completed` with a permission request from another
+An API turn may end `completed` with a permission request from another
 skill. That is not successful JALA authentication. Report only the helper's
 actual safe result. An Owner decision is applied with the requester's next
 request on the same session; the old API turn does not resume automatically.
